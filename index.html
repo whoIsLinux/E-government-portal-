@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National E-Government Portal</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        /* ===== RESET & BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f5f9fc;
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* ===== PAGE CONTAINER ===== */
+        #page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .page {
+            display: none;
+            flex: 1;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            background-color: #003366;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #0056b3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #004494;
+        }
+
+        .btn-secondary {
+            background-color: #28a745;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #218838;
+        }
+
+        /* ===== HOMEPAGE STYLES ===== */
+        .hero {
+            padding: 3rem 0;
+            text-align: center;
+            background: linear-gradient(135deg, #003366 0%, #0056b3 100%);
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .search-bar {
+            max-width: 600px;
+            margin: 2rem auto;
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .search-bar button {
+            padding: 15px 30px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quick-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            width: 150px;
+            text-decoration: none;
+            color: #333;
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-5px);
+        }
+
+        .action-btn i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #0056b3;
+        }
+
+        .services-section {
+            padding: 2rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #003366;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transform: translateY(-3px);
+        }
+
+        .service-icon {
+            font-size: 2rem;
+            color: #0056b3;
+            margin-bottom: 15px;
+        }
+
+        /* ===== LOGIN PAGE STYLES ===== */
+        .login-container {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .login-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-tabs {
+            display: flex;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+        }
+
+        .tab-btn.active {
+            color: #0056b3;
+            border-bottom-color: #0056b3;
+        }
+
+        .login-form {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* ===== APPLICATION FORM STYLES ===== */
+        .application-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 2rem auto;
+        }
+
+        .form-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .form-steps::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: #ddd;
+            z-index: 1;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: #ddd;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-weight: bold;
+        }
+
+        .step.active .step-number {
+            background: #0056b3;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 1rem;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+
+        /* ===== ADMIN DASHBOARD STYLES ===== */
+        .dashboard {
+            padding: 2rem 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0056b3;
+            margin: 10px 0;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+
+        /* ===== FOOTER STYLES ===== */
+        footer {
+            background-color: #003366;
+            color: white;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* ===== UTILITY STYLES ===== */
+        .offline-indicator {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #ffc107;
+            color: #333;
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: none;
+            z-index: 1000;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+
+        .offline-indicator.show {
+            display: block;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+            }
+            
+            .quick-actions {
+                gap: 10px;
+            }
+            
+            .action-btn {
+                width: 120px;
+                padding: 15px 10px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .login-box {
+                padding: 1rem;
+            }
+            
+            .application-form {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Offline Indicator -->
+    <div class="offline-indicator" id="offlineIndicator">
+        <i class="fas fa-wifi-slash"></i> Offline Mode Active - Forms will sync when online
+    </div>
+
+    <!-- Page Container -->
+    <div id="page-container">
+        <!-- ===== HOMEPAGE ===== -->
+        <div id="home-page" class="page active">
+            <header>
+                <div class="container">
+                    <nav>
+                        <div class="logo" onclick="showPage('home-page')">
+                            <i class="fas fa-landmark"></i>
+                            <span>National Portal</span>
+                        </div>
+                        
+                        <div class="nav-links">
+                            <a onclick="showPage('home-page')">Home</a>
+                            <a onclick="alert('Documents page would open here')">Documents</a>
+                            <a onclick="alert('Services page would open here')">Services</a>
+                            <a onclick="alert('Help page would open here')">Help</a>
+                        </div>
+                        
+                        <div class="user-menu">
+                            <a class="btn btn-primary" onclick="showPage('login-page')">
+                                <i class="fas fa-sign-in-alt"></i> Login
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+            <section class="hero">
+                <div class="container">
+                    <h1>Search for services, documents...</h1>
+                    
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search for a service (e.g., passport, license, tax)...">
+                        <button type="button" onclick="performSearch()">
+                            <i class="fas fa-search"></i> Search
+                        </button>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <div class="action-btn" onclick="showPage('apply-page')">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Apply</span>
+                        </div>
+                        <div class="action-btn" onclick="alert('Status page would open here')">
+                            <i class="fas fa-tasks"></i>
+                            <span>Status</span>
+                        </div>
+                        <div class="action-btn" onclick="alert('Updates page would open here')">
+                            <i class="fas fa-bell"></i>
+                            <span>Updates</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <main class="container">
+                <section class="services-section">
+                    <h2 class="section-title">Popular Services</h2>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-passport"></i>
+                            </div>
+                            <h3>Renew Passport</h3>
+                            <p>Apply for or renew your passport online</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;" onclick="showPage('apply-page'); setService('passport')">
+                                Apply Now
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-birthday-cake"></i>
+                            </div>
+                            <h3>Birth Certificate</h3>
+                            <p>Register or request a birth certificate</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;" onclick="showPage('apply-page'); setService('birth')">
+                                Apply Now
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <h3>Driver's License</h3>
+                            <p>Apply for or renew driver's license</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;" onclick="showPage('apply-page'); setService('license')">
+                                Apply Now
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h3>Pay Utility Bill</h3>
+                            <p>Pay electricity, water, and other bills</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;" onclick="showPage('apply-page'); setService('utility')">
+                                Pay Now
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-heartbeat"></i>
+                            </div>
+                            <h3>Health Services</h3>
+                            <p>Access health records and services</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;" onclick="showPage('apply-page'); setService('health')">
+                                Access
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i class="fas fa-calculator"></i>
+                            </div>
+                            <h3>Tax Filing</h3>
+                            <p>File taxes and check status online</p>
+                            <button class="btn btn-primary" style="margin-top: 15px;" onclick="showPage('apply-page'); setService('tax')">
+                                File Now
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn btn-secondary" onclick="alert('All services page would open here')">
+                            Explore All Services <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <section class="services-section" style="background: #f8f9fa; padding: 40px; border-radius: 10px; margin-top: 40px;">
+                    <h2 class="section-title">How It Works</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; margin-top: 30px;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; color: #0056b3; margin-bottom: 15px;">
+                                <i class="fas fa-sign-in-alt"></i>
+                            </div>
+                            <h3>1. Login Securely</h3>
+                            <p>Use Ghana Card or mobile OTP to verify your identity</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; color: #0056b3; margin-bottom: 15px;">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>2. Find Service</h3>
+                            <p>Browse or search for the government service you need</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; color: #0056b3; margin-bottom: 15px;">
+                                <i class="fas fa-file-upload"></i>
+                            </div>
+                            <h3>3. Submit Form</h3>
+                            <p>Complete the form online or offline</p>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 3rem; color: #0056b3; margin-bottom: 15px;">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h3>4. Get Updates</h3>
+                            <p>Receive SMS notifications about your application status</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+
+        <!-- ===== LOGIN PAGE ===== -->
+        <div id="login-page" class="page">
+            <header>
+                <div class="container">
+                    <nav>
+                        <div class="logo" onclick="showPage('home-page')">
+                            <i class="fas fa-landmark"></i>
+                            <span>National Portal</span>
+                        </div>
+                        
+                        <div class="nav-links">
+                            <a onclick="showPage('home-page')">Home</a>
+                            <a onclick="alert('Help page would open here')">Help</a>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="login-container">
+                <div class="login-box">
+                    <h2 style="text-align: center; color: #003366; margin-bottom: 2rem;">Secure Login</h2>
+                    
+                    <div class="login-tabs">
+                        <button class="tab-btn active" id="ghanaCardTab" onclick="showLoginTab('ghana')">
+                            <i class="fas fa-id-card"></i> Ghana Card
+                        </button>
+                        <button class="tab-btn" id="mobileTab" onclick="showLoginTab('mobile')">
+                            <i class="fas fa-mobile-alt"></i> Mobile OTP
+                        </button>
+                    </div>
+                    
+                    <div id="ghanaCardForm" class="login-form">
+                        <div class="form-group">
+                            <label for="ghanaCardNumber">Ghana Card Number</label>
+                            <input type="text" id="ghanaCardNumber" placeholder="GHA-XXX-XXXXXX-X">
+                            <p class="form-hint">Enter your 13-digit Ghana Card number</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cardPin">PIN</label>
+                            <input type="password" id="cardPin" placeholder="Enter your PIN">
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; padding: 15px;" onclick="loginWithGhanaCard()">
+                            <i class="fas fa-fingerprint"></i> Login with Biometric
+                        </button>
+                        
+                        <div style="text-align: center; margin-top: 1rem;">
+                            <a style="color: #0056b3; text-decoration: none; cursor: pointer;" onclick="alert('PIN recovery process would start here')">
+                                <i class="fas fa-question-circle"></i> Forgot PIN?
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div id="mobileForm" class="login-form" style="display: none;">
+                        <div class="form-group">
+                            <label for="mobileNumber">Mobile Number</label>
+                            <input type="tel" id="mobileNumber" placeholder="02X XXX XXXX">
+                            <p class="form-hint">Enter your registered mobile number</p>
+                        </div>
+                        
+                        <button class="btn btn-primary" style="width: 100%; padding: 15px;" onclick="sendOTP()">
+                            <i class="fas fa-sms"></i> Send OTP
+                        </button>
+                        
+                        <div id="otpSection" style="display: none; margin-top: 1rem;">
+                            <div class="form-group">
+                                <label for="otpCode">Enter OTP</label>
+                                <input type="text" id="otpCode" placeholder="6-digit code" maxlength="6">
+                                <p class="form-hint">OTP sent to your mobile number</p>
+                            </div>
+                            
+                            <button class="btn btn-secondary" style="width: 100%; padding: 15px;" onclick="verifyOTP()">
+                                <i class="fas fa-check"></i> Verify & Login
+                            </button>
+                            
+                            <div style="text-align: center; margin-top: 1rem;">
+                                <a style="color: #0056b3; text-decoration: none; cursor: pointer;" onclick="sendOTP()">
+                                    <i class="fas fa-redo"></i> Resend OTP
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #eee;">
+                        <p>Don't have an account? <a style="color: #0056b3; cursor: pointer;" onclick="alert('Registration form would open here')">Register here</a></p>
+                        <p style="font-size: 0.9rem; color: #666; margin-top: 1rem;">
+                            <i class="fas fa-shield-alt"></i> Your data is protected with 256-bit encryption
+                        </p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ===== APPLICATION FORM PAGE ===== -->
+        <div id="apply-page" class="page">
+            <header>
+                <div class="container">
+                    <nav>
+                        <div class="logo" onclick="showPage('home-page')">
+                            <i class="fas fa-landmark"></i>
+                            <span>National Portal</span>
+                        </div>
+                        
+                        <div class="nav-links">
+                            <a onclick="showPage('home-page')">Home</a>
+                            <a onclick="alert('My applications page would open here')">My Applications</a>
+                            <a onclick="alert('Help page would open here')">Help</a>
+                        </div>
+                        
+                        <div class="user-menu">
+                            <span style="color: white;">
+                                <i class="fas fa-user-circle"></i> John Doe
+                            </span>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="container">
+                <div class="application-form">
+                    <h2 style="color: #003366; margin-bottom: 1rem;">Service Application Form</h2>
+                    <p style="color: #666; margin-bottom: 2rem;">Apply for Service: <strong id="serviceName">Birth Certificate Registration</strong></p>
+                    
+                    <div class="form-steps">
+                        <div class="step active">
+                            <div class="step-number">1</div>
+                            <div>Personal Info</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div>Service Details</div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div>Review & Submit</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-user-circle"></i> Personal Information</h3>
+                        <p style="color: #666; margin-bottom: 1.5rem;">
+                            Please fill in your personal details as they appear on your Ghana Card
+                        </p>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name</label>
+                                <input type="text" id="firstName" placeholder="Enter first name" oninput="updateProgress()">
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name</label>
+                                <input type="text" id="lastName" placeholder="Enter last name" oninput="updateProgress()">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ghanaCard">Ghana Card Number</label>
+                            <input type="text" id="ghanaCard" placeholder="123-456-789" value="GHA-123-456789-1" readonly>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dateOfBirth">Date of Birth</label>
+                                <input type="text" id="dateOfBirth" placeholder="DD/MM/YYYY" oninput="updateProgress()">
+                                <p class="form-hint">Use the format DD/MM/YYYY. This information helps us verify your identity.</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" oninput="updateProgress()">
+                                    <option value="">Select Gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="your.email@example.com" oninput="updateProgress()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="02X XXX XXXX" oninput="updateProgress()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="address">Residential Address</label>
+                            <textarea id="address" rows="3" placeholder="Enter your full address" oninput="updateProgress()"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-file-alt"></i> Service Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="serviceType">Service Type</label>
+                            <select id="serviceType" oninput="updateServiceName()">
+                                <option value="birth">Birth Certificate Registration</option>
+                                <option value="passport">Passport Application</option>
+                                <option value="license">Driver's License</option>
+                                <option value="tax">Tax Filing</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="purpose">Purpose of Application</label>
+                            <textarea id="purpose" rows="3" placeholder="Explain why you need this service" oninput="updateProgress()"></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="documents">Upload Supporting Documents</label>
+                            <input type="file" id="documents" multiple>
+                            <p class="form-hint">Upload scanned copies of required documents (PDF, JPG, PNG)</p>
+                        </div>
+                    </div>
+                    
+                    <div id="offlineNotice" style="display: none; background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin-bottom: 20px;">
+                        <i class="fas fa-wifi-slash"></i> <strong>Offline Mode:</strong> Your form will be saved locally and submitted automatically when you're back online.
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button class="btn" onclick="saveAndExit()" style="background: #6c757d; color: white;">
+                            <i class="fas fa-save"></i> Save & Exit
+                        </button>
+                        
+                        <div>
+                            <button class="btn" onclick="saveDraft()" style="background: #17a2b8; color: white; margin-right: 10px;">
+                                <i class="fas fa-save"></i> Save Draft
+                            </button>
+                            
+                            <button class="btn btn-secondary" onclick="submitForm()">
+                                <i class="fas fa-paper-plane"></i> Continue
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                            <span>Progress</span>
+                            <span id="progressPercent">33%</span>
+                        </div>
+                        <div style="height: 10px; background: #e9ecef; border-radius: 5px;">
+                            <div id="progressBar" style="width: 33%; height: 100%; background: #28a745; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ===== ADMIN DASHBOARD PAGE ===== -->
+        <div id="admin-page" class="page">
+            <header>
+                <div class="container">
+                    <nav>
+                        <div class="logo" onclick="showPage('home-page')">
+                            <i class="fas fa-landmark"></i>
+                            <span>National Portal Admin</span>
+                        </div>
+                        
+                        <div class="user-menu">
+                            <span style="color: white; margin-right: 15px;">
+                                <i class="fas fa-user-shield"></i> Administrator
+                            </span>
+                            <a class="btn btn-primary" onclick="showPage('home-page')">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a>
+                        </div>
+                    </nav>
+                </div>
+            </header>
+
+            <main class="dashboard container">
+                <h1 style="color: #003366; margin-bottom: 2rem;">
+                    <i class="fas fa-tachometer-alt"></i> System Dashboard
+                </h1>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users" style="color: #0056b3; font-size: 2rem;"></i>
+                        </div>
+                        <h3>Total Users</h3>
+                        <div class="stat-number">12,458</div>
+                        <p>+5% from last week</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-file-alt" style="color: #28a745; font-size: 2rem;"></i>
+                        </div>
+                        <h3>Applications Today</h3>
+                        <div class="stat-number">347</div>
+                        <p>Processed: 312</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-mobile-alt" style="color: #17a2b8; font-size: 2rem;"></i>
+                        </div>
+                        <h3>SMS Sent</h3>
+                        <div class="stat-number">1,245</div>
+                        <p>Notifications delivered</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-alt" style="color: #dc3545; font-size: 2rem;"></i>
+                        </div>
+                        <h3>Security Alerts</h3>
+                        <div class="stat-number">3</div>
+                        <p>Low priority</p>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <h3><i class="fas fa-chart-line"></i> Service Usage Trends</h3>
+                    <canvas id="usageChart" height="100"></canvas>
+                </div>
+                
+                <div class="chart-container">
+                    <h3><i class="fas fa-clock"></i> Recent Applications</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                        <thead>
+                            <tr style="background: #f8f9fa;">
+                                <th style="padding: 12px; text-align: left;">ID</th>
+                                <th style="padding: 12px; text-align: left;">Service</th>
+                                <th style="padding: 12px; text-align: left;">User</th>
+                                <th style="padding: 12px; text-align: left;">Status</th>
+                                <th style="padding: 12px; text-align: left;">Date</th>
+                                <th style="padding: 12px; text-align: left;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px;">#100234</td>
+                                <td style="padding: 12px;">Passport Renewal</td>
+                                <td style="padding: 12px;">Kwame Mensah</td>
+                                <td style="padding: 12px;"><span style="background: #28a745; color: white; padding: 4px 8px; border-radius: 3px;">Approved</span></td>
+                                <td style="padding: 12px;">15/11/2025</td>
+                                <td style="padding: 12px;">
+                                    <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">View</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px;">#100233</td>
+                                <td style="padding: 12px;">Birth Certificate</td>
+                                <td style="padding: 12px;">Ama Serwah</td>
+                                <td style="padding: 12px;"><span style="background: #ffc107; color: black; padding: 4px 8px; border-radius: 3px;">Pending</span></td>
+                                <td style="padding: 12px;">15/11/2025</td>
+                                <td style="padding: 12px;">
+                                    <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">Process</button>
+                                </td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #eee;">
+                                <td style="padding: 12px;">#100232</td>
+                                <td style="padding: 12px;">Driver's License</td>
+                                <td style="padding: 12px;">Kofi Ansah</td>
+                                <td style="padding: 12px;"><span style="background: #17a2b8; color: white; padding: 4px 8px; border-radius: 3px;">In Review</span></td>
+                                <td style="padding: 12px;">14/11/2025</td>
+                                <td style="padding: 12px;">
+                                    <button class="btn" style="padding: 5px 10px; font-size: 0.9rem;">Review</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 2rem;">
+                    <div class="chart-container">
+                        <h3><i class="fas fa-server"></i> System Health</h3>
+                        <div style="margin-top: 20px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>API Gateway</span>
+                                <span><i class="fas fa-circle" style="color: #28a745;"></i> Operational</span>
+                            </div>
+                            <div style="height: 8px; background: #e9ecef; border-radius: 4px; margin-bottom: 20px;">
+                                <div style="width: 95%; height: 100%; background: #28a745; border-radius: 4px;"></div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>SMS Gateway</span>
+                                <span><i class="fas fa-circle" style="color: #28a745;"></i> Operational</span>
+                            </div>
+                            <div style="height: 8px; background: #e9ecef; border-radius: 4px; margin-bottom: 20px;">
+                                <div style="width: 98%; height: 100%; background: #28a745; border-radius: 4px;"></div>
+                            </div>
+                            
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                                <span>Database</span>
+                                <span><i class="fas fa-circle" style="color: #28a745;"></i> Operational</span>
+                            </div>
+                            <div style="height: 8px; background: #e9ecef; border-radius: 4px;">
+                                <div style="width: 99%; height: 100%; background: #28a745; border-radius: 4px;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="chart-container">
+                        <h3><i class="fas fa-cogs"></i> Quick Actions</h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px;">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-user-plus"></i> Add User
+                            </button>
+                            <button class="btn btn-secondary">
+                                <i class="fas fa-file-export"></i> Export Data
+                            </button>
+                            <button class="btn" style="background: #6c757d; color: white;">
+                                <i class="fas fa-cog"></i> Settings
+                            </button>
+                            <button class="btn" style="background: #17a2b8; color: white;">
+                                <i class="fas fa-sync"></i> Sync APIs
+                            </button>
+                        </div>
+                        
+                        <div style="margin-top: 30px;">
+                            <h4><i class="fas fa-bell"></i> Recent Notifications</h4>
+                            <ul style="list-style: none; padding-left: 0; margin-top: 15px;">
+                                <li style="padding: 10px; background: #f8f9fa; margin-bottom: 10px; border-radius: 5px;">
+                                    <i class="fas fa-info-circle" style="color: #17a2b8;"></i>
+                                    System backup completed at 02:00 AM
+                                </li>
+                                <li style="padding: 10px; background: #f8f9fa; margin-bottom: 10px; border-radius: 5px;">
+                                    <i class="fas fa-exclamation-triangle" style="color: #ffc107;"></i>
+                                    3 forms pending sync from offline mode
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ===== FOOTER (Shared) ===== -->
+        <footer>
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>National Portal</h4>
+                        <p>Your single point of access to all government services in Ghana.</p>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a onclick="showPage('home-page')">Home</a></li>
+                            <li><a onclick="showPage('login-page')">Login</a></li>
+                            <li><a onclick="showPage('apply-page')">Apply for Service</a></li>
+                            <li><a onclick="alert('Check status page would open here')">Check Status</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Help & Support</h4>
+                        <ul class="footer-links">
+                            <li><a onclick="alert('FAQ page would open here')">FAQ</a></li>
+                            <li><a onclick="alert('Contact page would open here')">Contact Us</a></li>
+                            <li><a onclick="alert('Privacy policy would open here')">Privacy Policy</a></li>
+                            <li><a onclick="alert('Terms would open here')">Terms of Use</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h4>Connect With Us</h4>
+                        <div style="display: flex; gap: 15px; margin-top: 15px;">
+                            <a style="color: white; font-size: 1.5rem; cursor: pointer;" onclick="alert('Facebook page would open')"><i class="fab fa-facebook"></i></a>
+                            <a style="color: white; font-size: 1.5rem; cursor: pointer;" onclick="alert('Twitter page would open')"><i class="fab fa-twitter"></i></a>
+                            <a style="color: white; font-size: 1.5rem; cursor: pointer;" onclick="alert('Instagram page would open')"><i class="fab fa-instagram"></i></a>
+                        </div>
+                        <p style="margin-top: 15px; font-size: 0.9rem;">
+                            <i class="fas fa-phone"></i> Hotline: 0302-123456
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="text-align: center; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                    <p>&copy; 2025 Ministry of Communications, Ghana. All rights reserved.</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">
+                        <button class="btn" style="padding: 5px 10px; background: transparent; color: white; border: 1px solid rgba(255,255,255,0.3);" onclick="showPage('admin-page')">
+                            <i class="fas fa-user-shield"></i> Admin Access
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // ===== PAGE NAVIGATION =====
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+            
+            // Update progress if on apply page
+            if (pageId === 'apply-page') {
+                updateProgress();
+            }
+            
+            // Initialize chart if on admin page
+            if (pageId === 'admin-page') {
+                initAdminChart();
+            }
+        }
+
+        // ===== HOMEPAGE FUNCTIONS =====
+        function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (query) {
+                alert(`Searching for: "${query}"\n(Search functionality would show results here)`);
+            } else {
+                alert('Please enter a search term');
+            }
+        }
+
+        // ===== LOGIN PAGE FUNCTIONS =====
+        function showLoginTab(tab) {
+            const ghanaTab = document.getElementById('ghanaCardTab');
+            const mobileTab = document.getElementById('mobileTab');
+            const ghanaForm = document.getElementById('ghanaCardForm');
+            const mobileForm = document.getElementById('mobileForm');
+            
+            if (tab === 'ghana') {
+                ghanaTab.classList.add('active');
+                mobileTab.classList.remove('active');
+                ghanaForm.style.display = 'block';
+                mobileForm.style.display = 'none';
+            } else {
+                mobileTab.classList.add('active');
+                ghanaTab.classList.remove('active');
+                mobileForm.style.display = 'block';
+                ghanaForm.style.display = 'none';
+            }
+        }
+
+        function loginWithGhanaCard() {
+            const cardNumber = document.getElementById('ghanaCardNumber').value;
+            const pin = document.getElementById('cardPin').value;
+            
+            if (cardNumber && pin) {
+                alert('Biometric authentication in progress...\n(Simulated login successful)');
+                showPage('apply-page');
+            } else {
+                alert('Please enter Ghana Card number and PIN');
+            }
+        }
+
+        function sendOTP() {
+            const mobile = document.getElementById('mobileNumber').value;
+            if (mobile && mobile.length >= 10) {
+                document.getElementById('otpSection').style.display = 'block';
+                alert(`OTP sent to ${mobile}\n(Simulated: OTP is 123456)`);
+            } else {
+                alert('Please enter a valid mobile number');
+            }
+        }
+
+        function verifyOTP() {
+            const otp = document.getElementById('otpCode').value;
+            if (otp === '123456') {
+                alert('OTP verified successfully!');
+                showPage('apply-page');
+            } else {
+                alert('Invalid OTP. Please try again.');
+            }
+        }
+
+        // ===== APPLICATION FORM FUNCTIONS =====
+        function setService(service) {
+            const serviceSelect = document.getElementById('serviceType');
+            const serviceName = document.getElementById('serviceName');
+            
+            const services = {
+                'passport': 'Passport Application',
+                'birth': 'Birth Certificate Registration',
+                'license': 'Driver\'s License',
+                'utility': 'Pay Utility Bill',
+                'health': 'Health Services',
+                'tax': 'Tax Filing'
+            };
+            
+            if (services[service]) {
+                serviceSelect.value = service;
+                serviceName.textContent = services[service];
+            }
+        }
+
+        function updateServiceName() {
+            const serviceSelect = document.getElementById('serviceType');
+            const serviceName = document.getElementById('serviceName');
+            serviceName.textContent = serviceSelect.options[serviceSelect.selectedIndex].text;
+        }
+
+        function updateProgress() {
+            const totalFields = 10;
+            let filledFields = 0;
+            
+            const fields = [
+                'firstName', 'lastName', 'dateOfBirth', 'gender',
+                'email', 'phone', 'address', 'purpose'
+            ];
+            
+            fields.forEach(fieldId => {
+                const element = document.getElementById(fieldId);
+                if (element && element.value.trim() !== '') {
+                    filledFields++;
+                }
+            });
+            
+            // Also check if gender is selected
+            const gender = document.getElementById('gender');
+            if (gender && gender.value !== '') {
+                filledFields++;
+            }
+            
+            const progress = Math.min(100, Math.round((filledFields / totalFields) * 100));
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('progressPercent').textContent = progress + '%';
+        }
+
+        function saveDraft() {
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                serviceType: document.getElementById('serviceType').value
+            };
+            
+            localStorage.setItem('draftApplication', JSON.stringify(formData));
+            alert('Draft saved successfully!');
+        }
+
+        function saveAndExit() {
+            if (confirm('Save your progress and exit?')) {
+                saveDraft();
+                showPage('home-page');
+            }
+        }
+
+        function submitForm() {
+            // Validate form
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const dob = document.getElementById('dateOfBirth').value;
+            
+            if (!firstName || !lastName || !dob) {
+                alert('Please fill in all required fields');
+                return;
+            }
+            
+            // Simulate form submission
+            const submitBtn = event.target;
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('Application submitted successfully!\nYou will receive SMS confirmation shortly.');
+                showPage('home-page');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+        }
+
+        // ===== ADMIN DASHBOARD FUNCTIONS =====
+        function initAdminChart() {
+            // Wait a bit for the canvas to be rendered
+            setTimeout(() => {
+                const ctx = document.getElementById('usageChart');
+                if (ctx) {
+                    const existingChart = Chart.getChart(ctx);
+                    if (existingChart) {
+                        existingChart.destroy();
+                    }
+                    
+                    new Chart(ctx.getContext('2d'), {
+                        type: 'bar',
+                        data: {
+                            labels: ['Passport', 'Birth Cert', 'License', 'Tax', 'Utility', 'Health'],
+                            datasets: [{
+                                label: 'Applications This Week',
+                                data: [120, 85, 75, 92, 65, 45],
+                                backgroundColor: [
+                                    'rgba(0, 86, 179, 0.7)',
+                                    'rgba(40, 167, 69, 0.7)',
+                                    'rgba(23, 162, 184, 0.7)',
+                                    'rgba(255, 193, 7, 0.7)',
+                                    'rgba(108, 117, 125, 0.7)',
+                                    'rgba(220, 53, 69, 0.7)'
+                                ],
+                                borderColor: [
+                                    'rgba(0, 86, 179, 1)',
+                                    'rgba(40, 167, 69, 1)',
+                                    'rgba(23, 162, 184, 1)',
+                                    'rgba(255, 193, 7, 1)',
+                                    'rgba(108, 117, 125, 1)',
+                                    'rgba(220, 53, 69, 1)'
+                                ],
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            scales: {
+                                y: {
+                                    beginAtZero: true,
+                                    title: {
+                                        display: true,
+                                        text: 'Number of Applications'
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }, 100);
+        }
+
+        // ===== OFFLINE/ONLINE DETECTION =====
+        function updateOnlineStatus() {
+            const notice = document.getElementById('offlineNotice');
+            const offlineIndicator = document.getElementById('offlineIndicator');
+            
+            if (!navigator.onLine) {
+                if (notice) notice.style.display = 'block';
+                if (offlineIndicator) offlineIndicator.classList.add('show');
+            } else {
+                if (notice) notice.style.display = 'none';
+                if (offlineIndicator) offlineIndicator.classList.remove('show');
+            }
+        }
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year in footer if needed
+            document.querySelectorAll('.current-year').forEach(el => {
+                el.textContent = new Date().getFullYear();
+            });
+            
+            // Initialize online/offline detection
+            window.addEventListener('online', updateOnlineStatus);
+            window.addEventListener('offline', updateOnlineStatus);
+            updateOnlineStatus();
+            
+            // Load draft if exists
+            const draft = localStorage.getItem('draftApplication');
+            if (draft) {
+                const formData = JSON.parse(draft);
+                if (formData.firstName) {
+                    document.getElementById('firstName').value = formData.firstName;
+                }
+                if (formData.lastName) {
+                    document.getElementById('lastName').value = formData.lastName;
+                }
+                if (formData.serviceType) {
+                    document.getElementById('serviceType').value = formData.serviceType;
+                    updateServiceName();
+                }
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Alt+H for homepage
+            if (e.altKey && e.key === 'h') {
+                showPage('home-page');
+            }
+            // Alt+L for login
+            if (e.altKey && e.key === 'l') {
+                showPage('login-page');
+            }
+            // Alt+A for apply
+            if (e.altKey && e.key === 'a') {
+                showPage('apply-page');
+            }
+        });
+    </script>
+</body>
+</html>
